@@ -70,7 +70,7 @@ Test both positive cases (vulnerability detected) and negative cases (safe input
 - **Vue 3** with `<script setup lang="ts">`. Use PrimeVue components.
 - **Props/emits:** inline type definitions in `defineProps<>` and `defineEmits<>` (no separate type).
 - **Destructure props** with `toRefs`.
-- **Styling:** TailwindCSS only. Dark mode default. `bg-surface-800` for app background, `bg-surface-700` for cards. Prefer `...-surface-...` color classes.
+- **Styling:** TailwindCSS 4 with the `@caido/tokens` design system. Use semantic utilities only: `surface` for backgrounds (`bg-surface-page`, `bg-surface-raised`), `fg` for text (`text-fg-default`, `text-fg-muted`), `line` for borders (`border-line-default`), `fill` for painted controls, and type steps (`text-caption`, `text-body`, `text-heading`). Never use ramp steps (`bg-surface-800`), stock colors (`text-red-400`), preset scales (`text-sm`, `rounded-md`), `dark:` variants, or `<style>` blocks. The `design/*` lint rules enforce this.
 - **Conditional classes:** prefer `:class="{ ... }"` Vue syntax.
 
 ## Store Conventions (Pinia)

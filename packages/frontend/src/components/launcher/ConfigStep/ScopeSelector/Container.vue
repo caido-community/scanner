@@ -71,7 +71,7 @@ onClickOutside(containerRef, () => {
       :pt="{
         root: {
           class:
-            'w-full min-w-0 flex items-center justify-between gap-2 leading-none m-0 py-2 px-3 rounded-md text-surface-800 dark:text-white/80 bg-surface-0 dark:bg-surface-950 border border-surface-300 dark:border-surface-700 hover:border-surface-400 dark:hover:border-surface-600 focus:outline-none focus:outline-offset-0 focus:ring-1 focus:ring-secondary-500 dark:focus:ring-secondary-400 focus:z-10 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed',
+            'w-full min-w-0 flex items-center justify-between gap-2 leading-none m-0 py-2 px-3 rounded text-fg-default bg-surface-page border border-line-subtle hover:border-line-default focus:outline-none focus:outline-offset-0 focus:ring-1 focus:ring-line-focus focus:z-10 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed',
         },
       }"
       @mousedown.prevent="toggleOpen"
@@ -79,7 +79,7 @@ onClickOutside(containerRef, () => {
       <span class="min-w-0 flex-1 truncate text-left">{{ triggerLabel }}</span>
       <i
         :class="[
-          'fas fa-chevron-down text-xs shrink-0 text-surface-500 transition-transform',
+          'fas fa-chevron-down text-caption shrink-0 text-fg-muted transition-transform',
           isOpen ? 'rotate-180' : '',
         ]"
       />
@@ -87,14 +87,14 @@ onClickOutside(containerRef, () => {
 
     <div
       v-if="isOpen"
-      class="absolute z-[5000] mt-1 w-full min-w-0 rounded-md border border-surface-300 bg-surface-0 shadow-md dark:border-surface-700 dark:bg-surface-900"
+      class="absolute z-floating mt-1 w-full min-w-0 rounded border border-line-subtle bg-surface-page"
     >
       <div class="max-h-56 overflow-auto py-1">
         <button
           v-for="option in options"
           :key="option.value"
           type="button"
-          class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-surface-800 hover:bg-surface-100 dark:text-surface-200 dark:hover:bg-surface-800"
+          class="flex w-full items-center gap-2 px-3 py-2 text-left text-caption text-fg-default hover:bg-surface-hover"
           @mousedown.prevent="toggleOption(option.value)"
         >
           <Checkbox
@@ -107,7 +107,7 @@ onClickOutside(containerRef, () => {
 
         <div
           v-if="options.length === 0"
-          class="px-3 py-2 text-sm text-surface-500"
+          class="px-3 py-2 text-caption text-fg-muted"
         >
           No available scopes
         </div>

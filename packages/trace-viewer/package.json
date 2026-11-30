@@ -11,11 +11,12 @@
   "dependencies": {
     "@caido/primevue": "0.3.3",
     "@fortawesome/fontawesome-free": "7.1.0",
+    "@vueuse/core": "14.0.0",
     "primevue": "4.1.0",
-    "vue": "3.5.13",
-    "@vueuse/core": "14.0.0"
+    "vue": "3.5.13"
   },
   "devDependencies": {
+    "@caido/tailwindcss": "0.0.1",
     "@vitejs/plugin-vue": "6.0.1",
     "postcss": "8.4.47",
     "tailwindcss": "3.4.13",

@@ -29,7 +29,7 @@ const launcher = useLauncher();
 </script>
 
 <template>
-  <div id="plugin--scanner" class="w-[900px] h-[500px] flex flex-col gap-2">
+  <div class="w-225 h-125 flex flex-col gap-2">
     <div class="flex-shrink-0">
       <SelectButton
         v-model="currentStepIndex"
@@ -48,7 +48,7 @@ const launcher = useLauncher();
         v-if="canGoPrevious"
         label="Previous"
         icon="fas fa-chevron-left"
-        severity="info"
+        severity="contrast"
         outlined
         @mousedown="goPrevious"
       />
@@ -57,14 +57,13 @@ const launcher = useLauncher();
         label="Next"
         icon="fas fa-chevron-right"
         icon-pos="right"
-        severity="info"
+        severity="contrast"
         outlined
         @mousedown="goNext"
       />
       <Button
         label="Run Scan"
         icon="fas fa-play"
-        severity="success"
         :disabled="launcher.isLoading"
         :loading="launcher.isLoading"
         @mousedown="launcher.onSubmit(sdk, incrementCount)"

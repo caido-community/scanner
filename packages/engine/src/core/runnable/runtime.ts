@@ -135,7 +135,7 @@ export const createRuntimeAccessors = ({
           );
         },
       } as unknown as SDK["requests"],
-    } as SDK;
+    };
   };
 
   return {

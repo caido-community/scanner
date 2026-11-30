@@ -25,7 +25,7 @@ import {
   type StepExecutionRecord,
 } from "../../types/runner";
 import { type ParsedHtml } from "../../utils/html/types";
-import { createScheduler } from "../../utils/scheduler";
+import { createScheduler, type Scheduler } from "../../utils/scheduler";
 import { createTaskExecutor } from "../execution";
 import { createRequestQueue } from "../request-queue";
 
@@ -320,7 +320,7 @@ export const createRunnable = ({
     scheduler,
     jobs,
   }: {
-    scheduler: ReturnType<typeof createScheduler>;
+    scheduler: Scheduler;
     jobs: Array<() => Promise<void>>;
   }) => {
     pendingControllers.add(scheduler);
@@ -472,7 +472,7 @@ export const createRunnable = ({
 
       let finished = false;
       let timedOut = false;
-      let timeoutId: ReturnType<typeof setTimeout> | undefined;
+      let timeoutId: Timeout | undefined;
       const timeoutPromise = new Promise<"timeout">((resolve) => {
         timeoutId = setTimeout(() => {
           if (!finished && interruptController.getReason() === undefined) {

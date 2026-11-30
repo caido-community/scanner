@@ -19,8 +19,10 @@ const {
   <div class="w-full flex flex-col gap-6 py-3">
     <div class="flex flex-col gap-2">
       <div>
-        <label class="block text-sm font-medium text-surface-200">Title</label>
-        <small class="block text-sm text-surface-400">
+        <label class="block text-caption font-medium text-fg-default"
+          >Title</label
+        >
+        <small class="block text-caption text-fg-muted">
           Enter a descriptive title for your scan
         </small>
       </div>
@@ -32,17 +34,14 @@ const {
     </div>
 
     <div
-      class="grid grid-cols-3 gap-6"
-      style="
-        grid-template-columns: minmax(0, 1.5fr) minmax(0, 2fr) minmax(0, 1fr);
-      "
+      class="grid grid-cols-[minmax(0,1.5fr)_minmax(0,2fr)_minmax(0,1fr)] gap-6"
     >
       <div class="flex flex-col gap-2 min-w-0">
         <div>
-          <label class="block text-sm font-medium text-surface-200">
+          <label class="block text-caption font-medium text-fg-default">
             Aggressivity
           </label>
-          <small class="block text-sm text-surface-400">
+          <small class="block text-caption text-fg-muted">
             Level of aggressiveness for the scan
           </small>
         </div>
@@ -54,7 +53,8 @@ const {
           option-value="value"
           :pt="{
             root: {
-              style: 'width: fit-content; border-color: var(--p-surface-700)',
+              style:
+                'width: fit-content; border-color: var(--color-line-subtle)',
             },
           }"
         />
@@ -62,10 +62,10 @@ const {
 
       <div class="flex flex-col gap-2">
         <div>
-          <label class="block text-sm font-medium text-surface-200">
+          <label class="block text-caption font-medium text-fg-default">
             Severities
           </label>
-          <small class="block text-sm text-surface-400">
+          <small class="block text-caption text-fg-muted">
             Select the severities to report
           </small>
         </div>
@@ -77,7 +77,8 @@ const {
           multiple
           :pt="{
             root: {
-              style: 'width: fit-content; border-color: var(--p-surface-700)',
+              style:
+                'width: fit-content; border-color: var(--color-line-subtle)',
             },
           }"
         />
@@ -85,10 +86,10 @@ const {
 
       <div class="flex flex-col gap-2">
         <div>
-          <label class="block text-sm font-medium text-surface-200">
+          <label class="block text-caption font-medium text-fg-default">
             Scope
           </label>
-          <small class="block text-sm text-surface-400">
+          <small class="block text-caption text-fg-muted">
             Filter scan targets by selected scopes
           </small>
         </div>
@@ -102,10 +103,10 @@ const {
 
       <div class="flex flex-col gap-2">
         <div>
-          <label class="block text-sm font-medium text-surface-200">
+          <label class="block text-caption font-medium text-fg-default">
             Checks Concurrency
           </label>
-          <small class="block text-sm text-surface-400">
+          <small class="block text-caption text-fg-muted">
             Number of checks to run simultaneously
           </small>
         </div>
@@ -119,10 +120,10 @@ const {
 
       <div class="flex flex-col gap-2">
         <div>
-          <label class="block text-sm font-medium text-surface-200">
+          <label class="block text-caption font-medium text-fg-default">
             Requests Concurrency
           </label>
-          <small class="block text-sm text-surface-400">
+          <small class="block text-caption text-fg-muted">
             Number of requests to send simultaneously
           </small>
         </div>
@@ -136,10 +137,10 @@ const {
 
       <div class="flex flex-col gap-2">
         <div>
-          <label class="block text-sm font-medium text-surface-200">
+          <label class="block text-caption font-medium text-fg-default">
             Requests Delay (ms)
           </label>
-          <small class="block text-sm text-surface-400">
+          <small class="block text-caption text-fg-muted">
             Delay between requests
           </small>
         </div>
@@ -153,17 +154,17 @@ const {
       <div class="flex flex-col gap-2">
         <div>
           <label
-            class="flex items-center gap-1 text-sm font-medium text-surface-200"
+            class="flex items-center gap-1 text-caption font-medium text-fg-default"
           >
             Scan Timeout (seconds)
             <span
               v-if="readableTimeout"
-              class="text-surface-500 text-xs font-normal"
+              class="text-fg-muted text-caption font-regular"
             >
               ({{ readableTimeout }})
             </span>
           </label>
-          <small class="block text-sm text-surface-400">
+          <small class="block text-caption text-fg-muted">
             Maximum time to wait for scan to finish
           </small>
         </div>
@@ -178,10 +179,10 @@ const {
 
       <div class="flex flex-col gap-2">
         <div>
-          <label class="block text-sm font-medium text-surface-200">
+          <label class="block text-caption font-medium text-fg-default">
             Request Timeout (seconds)
           </label>
-          <small class="block text-sm text-surface-400">
+          <small class="block text-caption text-fg-muted">
             Maximum time to wait for a single HTTP request
           </small>
         </div>
@@ -195,10 +196,10 @@ const {
 
       <div class="flex flex-col gap-2">
         <div>
-          <label class="block text-sm font-medium text-surface-200">
+          <label class="block text-caption font-medium text-fg-default">
             Targets Concurrency
           </label>
-          <small class="block text-sm text-surface-400">
+          <small class="block text-caption text-fg-muted">
             Number of targets to scan simultaneously
           </small>
         </div>

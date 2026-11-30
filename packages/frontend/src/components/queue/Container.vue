@@ -84,8 +84,8 @@ const onTaskKeydown = (taskId: string) => {
     <template #content>
       <div class="flex justify-between items-center p-4 gap-4">
         <div class="flex-1">
-          <h3 class="text-lg font-semibold">Passive Scanning Queue</h3>
-          <p class="text-sm text-surface-300 flex-1">
+          <h3 class="text-heading font-bold">Passive Scanning Queue</h3>
+          <p class="text-caption text-fg-subtle flex-1">
             Monitor live and recent passive scanning tasks.
           </p>
         </div>
@@ -93,7 +93,7 @@ const onTaskKeydown = (taskId: string) => {
         <div class="flex gap-2 items-center">
           <Button
             label="Clear Queue"
-            severity="secondary"
+            severity="contrast"
             size="small"
             icon="fas fa-trash"
             outlined
@@ -104,54 +104,54 @@ const onTaskKeydown = (taskId: string) => {
 
       <div
         v-if="state.tasks.length === 0"
-        class="flex-1 min-h-0 flex items-center justify-center text-surface-400"
+        class="flex-1 min-h-0 flex items-center justify-center text-fg-muted"
       >
         No tasks in queue
       </div>
 
       <div v-else class="flex-1 min-h-0 flex flex-col">
-        <div class="overflow-y-scroll" style="scrollbar-gutter: stable">
+        <div class="overflow-y-scroll [scrollbar-gutter:stable]">
           <table class="w-full border-spacing-0 border-separate table-fixed">
-            <thead class="bg-surface-900">
-              <tr class="text-surface-0/70">
+            <thead class="bg-surface-page">
+              <tr class="text-fg-default">
                 <th
-                  class="font-normal leading-[normal] text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.task }"
                 >
                   Task
                 </th>
                 <th
-                  class="font-normal leading-[normal] text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.host }"
                 >
                   Host
                 </th>
                 <th
-                  class="font-normal leading-[normal] text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.method }"
                 >
                   Method
                 </th>
                 <th
-                  class="font-normal leading-[normal] text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.path }"
                 >
                   Path + Query
                 </th>
                 <th
-                  class="font-normal leading-[normal] text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.status }"
                 >
                   Status
                 </th>
                 <th
-                  class="font-normal leading-[normal] text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.created }"
                 >
                   Created
                 </th>
                 <th
-                  class="font-normal leading-[normal] text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.finished }"
                 >
                   Finished
@@ -162,25 +162,24 @@ const onTaskKeydown = (taskId: string) => {
         </div>
 
         <RecycleScroller
-          class="flex-1 overflow-auto"
-          style="scrollbar-gutter: stable"
+          class="flex-1 overflow-auto [scrollbar-gutter:stable]"
           :items="state.tasks"
           :item-size="rowHeight"
           key-field="id"
         >
           <template #default="{ item, index }">
             <table
-              class="w-full h-[38px] border-spacing-0 border-separate table-fixed"
+              class="w-full h-9.5 border-spacing-0 border-separate table-fixed"
             >
               <tbody>
                 <tr
-                  class="h-[38px] cursor-pointer select-none outline-none transition-colors"
+                  class="h-9.5 cursor-pointer select-none outline-none transition-colors"
                   :class="
                     isSelectedTask(item.id)
-                      ? 'bg-surface-700 text-surface-0'
+                      ? 'bg-surface-selected text-fg-strong'
                       : index % 2 === 0
-                        ? 'bg-surface-800 hover:bg-surface-700/70'
-                        : 'bg-surface-900 hover:bg-surface-700/70'
+                        ? 'bg-surface-raised hover:bg-surface-hover'
+                        : 'bg-surface-page hover:bg-surface-hover'
                   "
                   role="button"
                   tabindex="0"
@@ -189,61 +188,67 @@ const onTaskKeydown = (taskId: string) => {
                   @keydown.space.prevent="onTaskKeydown(item.id)"
                 >
                   <td
-                    class="h-[38px] leading-[normal] text-left border-0 py-0 px-2 align-middle"
+                    class="h-9.5 text-left border-0 py-0 px-2 align-middle"
                     :style="{ width: columnWidths.task }"
                   >
-                    <div class="text-sm font-mono truncate" :title="item.id">
+                    <div
+                      class="text-caption font-mono truncate"
+                      :title="item.id"
+                    >
                       {{ formatTaskId(item.id) }}
                     </div>
                   </td>
                   <td
-                    class="h-[38px] leading-[normal] text-left border-0 py-0 px-2 align-middle"
+                    class="h-9.5 text-left border-0 py-0 px-2 align-middle"
                     :style="{ width: columnWidths.host }"
                   >
-                    <div class="text-sm truncate" :title="formatHost(item)">
+                    <div
+                      class="text-caption truncate"
+                      :title="formatHost(item)"
+                    >
                       {{ formatHost(item) }}
                     </div>
                   </td>
                   <td
-                    class="h-[38px] leading-[normal] text-left border-0 py-0 px-2 align-middle"
+                    class="h-9.5 text-left border-0 py-0 px-2 align-middle"
                     :style="{ width: columnWidths.method }"
                   >
-                    <div class="text-sm truncate">
+                    <div class="text-caption truncate">
                       {{ item.request.method }}
                     </div>
                   </td>
                   <td
-                    class="h-[38px] leading-[normal] text-left border-0 py-0 px-2 align-middle"
+                    class="h-9.5 text-left border-0 py-0 px-2 align-middle"
                     :style="{ width: columnWidths.path }"
                   >
                     <div
-                      class="text-sm truncate"
+                      class="text-caption truncate"
                       :title="formatPathWithQuery(item)"
                     >
                       {{ formatPathWithQuery(item) }}
                     </div>
                   </td>
                   <td
-                    class="h-[38px] leading-[normal] text-left border-0 py-0 px-2 align-middle"
+                    class="h-9.5 text-left border-0 py-0 px-2 align-middle"
                     :style="{ width: columnWidths.status }"
                   >
-                    <div class="text-sm truncate">
+                    <div class="text-caption truncate">
                       {{ getStatusLabel(item.status) }}
                     </div>
                   </td>
                   <td
-                    class="h-[38px] leading-[normal] text-left border-0 py-0 px-2 align-middle"
+                    class="h-9.5 text-left border-0 py-0 px-2 align-middle"
                     :style="{ width: columnWidths.created }"
                   >
-                    <div class="text-sm text-surface-300">
+                    <div class="text-caption text-fg-subtle">
                       {{ formatTimestamp(item.createdAt) }}
                     </div>
                   </td>
                   <td
-                    class="h-[38px] leading-[normal] text-left border-0 py-0 px-2 align-middle"
+                    class="h-9.5 text-left border-0 py-0 px-2 align-middle"
                     :style="{ width: columnWidths.finished }"
                   >
-                    <div class="text-sm text-surface-300">
+                    <div class="text-caption text-fg-subtle">
                       {{
                         formatTimestamp(
                           item.status === "completed" ||

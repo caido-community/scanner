@@ -1,7 +1,13 @@
 .shimmer {
   display: inline-block;
-  color: white;
-  background: #acacac linear-gradient(to left, #acacac, #ffffff 50%, #acacac);
+  color: var(--color-fg-strong);
+  background: var(--color-fg-muted)
+    linear-gradient(
+      to left,
+      var(--color-fg-muted),
+      var(--color-fg-strong) 50%,
+      var(--color-fg-muted)
+    );
   background-position: -4rem top;
   background-repeat: no-repeat;
   -webkit-background-clip: text;

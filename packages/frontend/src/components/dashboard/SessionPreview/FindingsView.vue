@@ -30,15 +30,15 @@ const emit = defineEmits<{
 const getSeverityClasses = (severity: string) => {
   switch (severity) {
     case "critical":
-      return "bg-red-500/20 text-red-300 border-red-500/30";
+      return "bg-surface-danger text-fg-danger border-line-danger";
     case "high":
-      return "bg-orange-500/20 text-orange-300 border-orange-500/30";
+      return "bg-surface-warn text-fg-warn border-line-warn";
     case "medium":
-      return "bg-yellow-500/20 text-yellow-300 border-yellow-500/30";
+      return "bg-surface-secondary text-fg-secondary border-line-secondary";
     case "low":
-      return "bg-blue-500/20 text-blue-300 border-blue-500/30";
+      return "bg-surface-info text-fg-info border-line-info";
     default:
-      return "bg-surface-700 text-surface-200 border-surface-600";
+      return "bg-surface-raised text-fg-default border-line-default";
   }
 };
 </script>
@@ -47,17 +47,17 @@ const getSeverityClasses = (severity: string) => {
   <div class="flex-1 min-h-0 min-w-0 flex flex-col overflow-hidden">
     <div
       v-if="findings.length === 0"
-      class="flex-1 min-h-0 flex items-center justify-center text-surface-400"
+      class="flex-1 min-h-0 flex items-center justify-center text-fg-muted"
     >
       No findings created for this session yet.
     </div>
 
     <div
       v-else
-      class="flex-1 min-h-0 min-w-0 grid grid-cols-1 lg:grid-cols-[minmax(20rem,0.9fr)_minmax(0,1.35fr)] gap-1"
+      class="flex-1 min-h-0 min-w-0 grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[minmax(20rem,1.1fr)_minmax(0,1.15fr)] md:grid-rows-[minmax(0,1fr)] gap-1"
     >
       <Card
-        class="h-[28rem] min-h-[28rem] max-h-[28rem] overflow-hidden"
+        class="h-98 md:h-full min-h-0 overflow-hidden"
         :pt="{
           body: { class: 'h-full p-0 min-h-0' },
           content: { class: 'h-full min-h-0 flex flex-col' },
@@ -72,24 +72,24 @@ const getSeverityClasses = (severity: string) => {
               :class="[
                 'w-full min-w-0 text-left rounded border px-4 py-3 transition-colors',
                 selectedFindingId === finding.id
-                  ? 'border-secondary-400 bg-surface-700'
-                  : 'border-surface-700 bg-surface-800 hover:bg-surface-700/80',
+                  ? 'border-line-selected bg-surface-selected'
+                  : 'border-line-subtle bg-surface-raised hover:bg-surface-hover',
               ]"
               @click="emit('selectFinding', finding.id)"
             >
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0 flex-1">
-                  <div class="font-medium text-surface-50 truncate">
+                  <div class="font-medium text-fg-strong truncate">
                     {{ finding.name }}
                   </div>
-                  <div class="text-sm text-surface-300 mt-1 line-clamp-2">
+                  <div class="text-caption text-fg-subtle mt-1 line-clamp-2">
                     {{ finding.description }}
                   </div>
                 </div>
 
                 <span
                   :class="[
-                    'shrink-0 rounded border px-2 py-1 text-xs font-medium uppercase tracking-wide',
+                    'shrink-0 rounded border px-2 py-1 text-caption font-medium uppercase tracking-wide',
                     getSeverityClasses(finding.severity),
                   ]"
                 >
@@ -97,8 +97,8 @@ const getSeverityClasses = (severity: string) => {
                 </span>
               </div>
 
-              <div class="mt-3 truncate text-xs text-surface-300">
-                <span class="text-surface-400">Check:</span>
+              <div class="mt-3 truncate text-caption text-fg-subtle">
+                <span class="text-fg-muted">Check:</span>
                 {{ finding.checkID }}
               </div>
             </button>
@@ -111,7 +111,7 @@ const getSeverityClasses = (severity: string) => {
         class="h-full min-h-0 flex flex-col gap-1"
       >
         <Card
-          class="h-64 min-h-64"
+          class="h-56 min-h-56"
           :pt="{
             body: { class: 'h-full p-0 min-h-0' },
             content: { class: 'h-full min-h-0 flex flex-col' },
@@ -120,11 +120,11 @@ const getSeverityClasses = (severity: string) => {
           <template #content>
             <div class="h-full min-h-0 overflow-auto p-4">
               <div class="min-w-0">
-                <h4 class="text-base font-semibold truncate">
+                <h4 class="text-body font-bold truncate">
                   {{ selectedFinding.name }}
                 </h4>
                 <p
-                  class="mt-2 select-text text-sm text-surface-300 whitespace-pre-wrap break-words"
+                  class="mt-2 select-text text-caption text-fg-subtle whitespace-pre-wrap break-words"
                 >
                   {{ selectedFinding.description }}
                 </p>
@@ -144,17 +144,17 @@ const getSeverityClasses = (severity: string) => {
           <template #content>
             <div class="h-full min-h-0 flex flex-col">
               <div
-                class="min-h-0 min-w-0 flex-1 rounded bg-surface-900 overflow-hidden"
+                class="min-h-0 min-w-0 flex-1 rounded bg-surface-page overflow-hidden"
               >
                 <div
                   v-if="selectedFindingRequestState.type === 'Loading'"
-                  class="h-full min-h-0 p-3 text-sm text-surface-400"
+                  class="h-full min-h-0 p-3 text-caption text-fg-muted"
                 >
                   Loading request...
                 </div>
                 <div
                   v-else-if="selectedFindingRequestState.type === 'Error'"
-                  class="h-full min-h-0 p-3 flex flex-col gap-3 text-sm text-red-300"
+                  class="h-full min-h-0 p-3 flex flex-col gap-3 text-caption text-fg-danger"
                 >
                   <span>{{ selectedFindingRequestState.error }}</span>
                   <div>
@@ -162,7 +162,7 @@ const getSeverityClasses = (severity: string) => {
                       label="Retry"
                       size="small"
                       outlined
-                      severity="secondary"
+                      severity="contrast"
                       @click="retryRequest(selectedFinding.findingRequestID)"
                     />
                   </div>
@@ -190,7 +190,10 @@ const getSeverityClasses = (severity: string) => {
                     />
                   </SplitterPanel>
                 </Splitter>
-                <div v-else class="h-full min-h-0 p-3 text-sm text-surface-400">
+                <div
+                  v-else
+                  class="h-full min-h-0 p-3 text-caption text-fg-muted"
+                >
                   Select a finding to preview its request.
                 </div>
               </div>
@@ -210,7 +213,7 @@ const getSeverityClasses = (severity: string) => {
         }"
       >
         <template #content>
-          <div class="text-surface-400">Select a finding to preview it.</div>
+          <div class="text-fg-muted">Select a finding to preview it.</div>
         </template>
       </Card>
     </div>

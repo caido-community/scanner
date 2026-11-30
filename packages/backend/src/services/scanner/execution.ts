@@ -1,4 +1,4 @@
-import { createRegistry } from "engine";
+import { type Check, createRegistry } from "engine";
 import { Result, type ScanRequestPayload, type Session } from "shared";
 
 import { ScanRequestPayloadSchema } from "../../schemas";
@@ -53,7 +53,7 @@ const runSession = async (
   id: string,
   requestIDs: string[],
   scanConfig: ScanRequestPayload["scanConfig"],
-  activeChecks: ReturnType<ChecksStore["select"]>,
+  activeChecks: Check[],
 ): Promise<void> => {
   const sdk = requireSDK();
   const scannerStore = ScannerStore.get();

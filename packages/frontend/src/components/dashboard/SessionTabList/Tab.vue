@@ -64,15 +64,15 @@ const contextMenuItems = [
 const getStatusColor = (kind?: string) => {
   switch (kind) {
     case "Running":
-      return "bg-yellow-500";
+      return "bg-fill-secondary";
     case "Done":
-      return "bg-success-500";
+      return "bg-fill-success";
     case "Error":
-      return "bg-red-500";
+      return "bg-fill-danger";
     case "Interrupted":
-      return "bg-orange-500";
+      return "bg-fill-warn";
     default:
-      return "bg-surface-400";
+      return "bg-fill-neutral";
   }
 };
 
@@ -117,8 +117,8 @@ const onSelect = (event: MouseEvent) => {
   >
     <Button
       :class="[
-        isSelected ? '!border-secondary-400' : '!border-surface-700',
-        '!bg-surface-900 border-[1px] rounded-md !ring-0 flex-1',
+        isSelected ? '!border-line-selected' : '!border-line-subtle',
+        '!bg-surface-page border rounded !ring-0 flex-1',
       ]"
       severity="contrast"
       size="small"
@@ -141,7 +141,7 @@ const onSelect = (event: MouseEvent) => {
               v-model="newValue"
               autocomplete="off"
               name="label"
-              class="absolute top-0 left-0 w-full h-full px-1 text-sm focus:outline outline-1 outline-secondary-400 rounded-sm bg-surface-900 overflow-hidden text-ellipsis"
+              class="absolute top-0 left-0 w-full h-full px-1 text-caption focus:outline outline-1 outline-line-focus rounded bg-surface-page overflow-hidden text-ellipsis"
               @focusout.prevent="onSubmit"
               @keydown.enter.prevent="onSubmit"
             />

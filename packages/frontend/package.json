@@ -6,8 +6,9 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@caido/primevue": "0.3.3",
+    "@caido/primevue": "0.5.1",
     "@caido/sdk-frontend": "0.58.3",
+    "@caido/tokens": "0.1.0",
     "@vueuse/core": "14.2.0",
     "pinia": "3.0.4",
     "pretty-ms": "9.3.0",

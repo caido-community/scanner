@@ -107,16 +107,16 @@ const {
           <div class="flex flex-col gap-4 p-4">
             <div class="flex items-start justify-between gap-4">
               <div class="flex flex-col gap-2 flex-1">
-                <span class="text-sm text-surface-300 font-medium"
+                <span class="text-caption text-fg-subtle font-medium"
                   >Created</span
                 >
-                <span class="text-sm text-surface-200 font-medium">
+                <span class="text-caption text-fg-default font-medium">
                   {{ timeSinceCreated }}
                 </span>
               </div>
 
               <div class="flex flex-col gap-2 flex-1">
-                <span class="text-sm text-surface-300 font-medium"
+                <span class="text-caption text-fg-subtle font-medium"
                   >Findings</span
                 >
                 <FindingsBySeverity :findings="findings" />
@@ -132,10 +132,10 @@ const {
               class="flex flex-col gap-3 w-full"
             >
               <div class="flex items-center justify-between">
-                <span class="text-sm text-surface-300 font-medium"
+                <span class="text-caption text-fg-subtle font-medium"
                   >Scan Progress</span
                 >
-                <span class="text-sm text-surface-200 font-mono font-semibold">
+                <span class="text-caption text-fg-default font-mono font-bold">
                   {{ progress }}%
                 </span>
               </div>
@@ -146,15 +146,16 @@ const {
                 :show-value="false"
                 :pt="{
                   root: {
-                    class: 'bg-surface-700 rounded-full overflow-hidden',
+                    class:
+                      'bg-fill-neutral-subtle rounded-full overflow-hidden',
                   },
                   value: {
                     class:
                       session.kind === 'Done'
-                        ? 'h-full transition-all duration-300 ease-out bg-success-500'
+                        ? 'h-full transition-all duration-300 ease-out bg-fill-success'
                         : session.kind === 'Interrupted'
-                          ? 'h-full transition-all duration-300 ease-out bg-orange-500'
-                          : 'h-full transition-all duration-300 ease-out bg-secondary-400',
+                          ? 'h-full transition-all duration-300 ease-out bg-fill-warn'
+                          : 'h-full transition-all duration-300 ease-out bg-fill-secondary',
                   },
                 }"
               />
@@ -162,24 +163,24 @@ const {
 
             <div
               v-if="session.kind !== 'Error'"
-              class="flex items-center justify-between text-xs"
+              class="flex items-center justify-between text-caption"
             >
               <div class="flex items-center gap-4">
                 <div class="flex items-center gap-2">
-                  <span class="text-surface-400">Requests sent:</span>
-                  <span class="text-surface-200 font-mono font-medium">{{
+                  <span class="text-fg-muted">Requests sent:</span>
+                  <span class="text-fg-default font-mono font-medium">{{
                     requestsSent
                   }}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="text-surface-400">Requests pending:</span>
-                  <span class="text-surface-200 font-mono font-medium">{{
+                  <span class="text-fg-muted">Requests pending:</span>
+                  <span class="text-fg-default font-mono font-medium">{{
                     requestsPending
                   }}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="text-surface-400">Requests failed:</span>
-                  <span class="text-surface-200 font-mono font-medium">{{
+                  <span class="text-fg-muted">Requests failed:</span>
+                  <span class="text-fg-default font-mono font-medium">{{
                     requestsFailed
                   }}</span>
                 </div>
@@ -187,20 +188,20 @@ const {
                   v-if="session.kind === 'Running'"
                   class="flex items-center gap-2"
                 >
-                  <span class="text-surface-400">Checks running:</span>
-                  <span class="text-surface-200 font-mono font-medium">{{
+                  <span class="text-fg-muted">Checks running:</span>
+                  <span class="text-fg-default font-mono font-medium">{{
                     checksRunning.length
                   }}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="text-surface-400">Checks completed:</span>
-                  <span class="text-surface-200 font-mono font-medium">{{
+                  <span class="text-fg-muted">Checks completed:</span>
+                  <span class="text-fg-default font-mono font-medium">{{
                     checksCompleted
                   }}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="text-surface-400">Checks failed:</span>
-                  <span class="text-surface-200 font-mono font-medium">{{
+                  <span class="text-fg-muted">Checks failed:</span>
+                  <span class="text-fg-default font-mono font-medium">{{
                     checksFailed
                   }}</span>
                 </div>
@@ -209,11 +210,15 @@ const {
 
             <div v-if="session.kind === 'Error'" class="flex flex-col gap-2">
               <div class="flex items-center justify-between">
-                <span class="text-sm text-surface-300 font-medium">Error</span>
+                <span class="text-caption text-fg-subtle font-medium"
+                  >Error</span
+                >
               </div>
-              <div class="bg-surface-900 border border-surface-600 rounded p-3">
+              <div
+                class="bg-surface-page border border-line-default rounded p-3"
+              >
                 <code
-                  class="text-sm text-red-400 font-mono whitespace-pre-wrap"
+                  class="text-caption text-fg-danger font-mono whitespace-pre-wrap"
                   >{{ session.error }}</code
                 >
               </div>

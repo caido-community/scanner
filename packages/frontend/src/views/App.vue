@@ -116,9 +116,3 @@ const handleLabel = (
     </div>
   </div>
 </template>
-
-<style scoped>
-#plugin--scanner {
-  height: 100%;
-}
-</style>

@@ -66,8 +66,8 @@ const activeSection = ref<SettingsSection>("general");
       <template #content>
         <div class="flex items-center justify-between p-4">
           <div>
-            <h3 class="text-lg font-semibold">Settings</h3>
-            <p class="text-sm text-surface-300">
+            <h3 class="text-heading font-bold">Settings</h3>
+            <p class="text-caption text-fg-subtle">
               Configure passive and active scanner settings
             </p>
           </div>
@@ -98,8 +98,8 @@ const activeSection = ref<SettingsSection>("general");
               <div class="flex flex-col gap-4">
                 <div class="flex min-w-0 flex-col gap-2">
                   <div class="flex flex-col gap-0">
-                    <label class="text-base font-medium">Default Preset</label>
-                    <p class="text-sm text-surface-400">
+                    <label class="text-body font-medium">Default Preset</label>
+                    <p class="text-caption text-fg-muted">
                       The preset that will be applied to new projects
                     </p>
                   </div>
@@ -115,10 +115,10 @@ const activeSection = ref<SettingsSection>("general");
 
                 <div class="flex min-w-0 flex-col gap-2">
                   <div class="flex min-w-0 flex-col gap-0">
-                    <label class="text-base font-medium"
+                    <label class="text-body font-medium"
                       >Request Timeout (seconds)</label
                     >
-                    <p class="text-sm text-surface-400">
+                    <p class="text-caption text-fg-muted">
                       Maximum time to wait for a single HTTP request to complete
                     </p>
                   </div>
@@ -133,10 +133,10 @@ const activeSection = ref<SettingsSection>("general");
 
                 <div class="flex min-w-0 flex-col gap-2">
                   <div class="flex flex-col gap-0">
-                    <label class="text-base font-medium"
+                    <label class="text-body font-medium"
                       >Enable Passive Scanner</label
                     >
-                    <p class="text-sm text-surface-400">
+                    <p class="text-caption text-fg-muted">
                       When enabled, the scanner will automatically analyze HTTP
                       traffic for vulnerabilities
                     </p>
@@ -152,10 +152,10 @@ const activeSection = ref<SettingsSection>("general");
               <div class="flex flex-col gap-4">
                 <div class="flex min-w-0 flex-col gap-2">
                   <div class="flex flex-col gap-0">
-                    <label class="text-base font-medium"
+                    <label class="text-body font-medium"
                       >Passive Scope Filter</label
                     >
-                    <p class="text-sm text-surface-400">
+                    <p class="text-caption text-fg-muted">
                       Only analyze requests matching the selected scopes
                     </p>
                   </div>
@@ -170,8 +170,8 @@ const activeSection = ref<SettingsSection>("general");
 
                 <div class="flex min-w-0 flex-col gap-2">
                   <div class="flex flex-col gap-0">
-                    <label class="text-base font-medium">Severities</label>
-                    <p class="text-sm text-surface-400">
+                    <label class="text-body font-medium">Severities</label>
+                    <p class="text-caption text-fg-muted">
                       Select which severity levels to include in passive
                       scanning
                     </p>
@@ -196,10 +196,10 @@ const activeSection = ref<SettingsSection>("general");
               <div class="flex flex-col gap-4">
                 <div class="flex min-w-0 flex-col gap-2">
                   <div class="flex flex-col gap-0">
-                    <label class="text-base font-medium"
+                    <label class="text-body font-medium"
                       >Scans Concurrency</label
                     >
-                    <p class="text-sm text-surface-400">
+                    <p class="text-caption text-fg-muted">
                       Number of scans that can run simultaneously
                     </p>
                   </div>
@@ -213,7 +213,7 @@ const activeSection = ref<SettingsSection>("general");
                     />
                     <div
                       v-if="passiveConcurrentScans > 8"
-                      class="text-xs text-orange-400"
+                      class="text-caption text-fg-warn"
                     >
                       High values may cause performance issues
                     </div>
@@ -222,10 +222,10 @@ const activeSection = ref<SettingsSection>("general");
 
                 <div class="flex min-w-0 flex-col gap-2">
                   <div class="flex flex-col gap-0">
-                    <label class="text-base font-medium"
+                    <label class="text-body font-medium"
                       >Requests Concurrency</label
                     >
-                    <p class="text-sm text-surface-400">
+                    <p class="text-caption text-fg-muted">
                       Number of requests to send simultaneously during single
                       scan execution
                     </p>
@@ -241,10 +241,10 @@ const activeSection = ref<SettingsSection>("general");
 
                 <div class="flex min-w-0 flex-col gap-2">
                   <div class="flex flex-col gap-0">
-                    <label class="text-base font-medium"
+                    <label class="text-body font-medium"
                       >Scan Aggressivity</label
                     >
-                    <p class="text-sm text-surface-400">
+                    <p class="text-caption text-fg-muted">
                       Controls the aggressiveness of passive scanning checks.
                       Lower means faster scanning and less accurate results.
                     </p>

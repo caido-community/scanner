@@ -63,8 +63,8 @@ const columnWidths = {
     <template #content>
       <div class="flex justify-between items-center p-4 gap-4">
         <div class="flex-1">
-          <h3 class="text-lg font-semibold">Checks</h3>
-          <p class="text-sm text-surface-300 flex-1">
+          <h3 class="text-heading font-bold">Checks</h3>
+          <p class="text-caption text-fg-subtle flex-1">
             Configure which vulnerability checks are enabled for passive and
             active scanning.
           </p>
@@ -81,44 +81,47 @@ const columnWidths = {
       </div>
 
       <div class="flex-1 min-h-0 flex flex-col">
-        <div class="overflow-y-scroll" style="scrollbar-gutter: stable">
+        <div class="overflow-y-scroll [scrollbar-gutter:stable]">
           <table class="w-full border-spacing-0 border-separate table-fixed">
-            <thead class="bg-surface-900">
-              <tr class="text-surface-0/70">
+            <thead class="bg-surface-page">
+              <tr class="text-fg-default">
                 <th
-                  class="font-normal leading-[normal] border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.expander }"
                 />
                 <th
-                  class="font-normal leading-[normal] text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.name }"
                 >
                   Name
                 </th>
                 <th
-                  class="font-normal leading-[normal] text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.description }"
                 >
                   Description
                 </th>
                 <th
-                  class="font-normal leading-[normal] text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2 cursor-pointer hover:bg-surface-700/50"
+                  class="font-regular text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2 cursor-pointer hover:bg-surface-hover"
                   :style="{ width: columnWidths.aggressivity }"
                   @click="toggleAggressivitySort"
                 >
                   <span class="flex items-center gap-2">
                     Aggressivity
-                    <i :class="getAggressivitySortIcon()" class="text-xs" />
+                    <i
+                      :class="getAggressivitySortIcon()"
+                      class="text-caption"
+                    />
                   </span>
                 </th>
                 <th
-                  class="font-normal leading-[normal] text-center border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-center border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.passive }"
                 >
                   Passive
                 </th>
                 <th
-                  class="font-normal leading-[normal] text-center border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2"
+                  class="font-regular text-center border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2"
                   :style="{ width: columnWidths.active }"
                 >
                   Active
@@ -132,13 +135,12 @@ const columnWidths = {
           v-if="visibleChecks.length === 0"
           class="flex-1 min-h-0 flex justify-center items-center"
         >
-          <span class="text-surface-400">No checks found</span>
+          <span class="text-fg-muted">No checks found</span>
         </div>
 
         <DynamicScroller
           v-else
-          class="flex-1 overflow-auto"
-          style="scrollbar-gutter: stable"
+          class="flex-1 overflow-auto [scrollbar-gutter:stable]"
           :items="visibleChecks"
           :min-item-size="40"
           key-field="id"
@@ -155,18 +157,18 @@ const columnWidths = {
                 <tbody>
                   <tr
                     :class="[
-                      index % 2 === 0 ? 'bg-surface-800' : 'bg-surface-900',
-                      'text-sm',
+                      index % 2 === 0 ? 'bg-surface-raised' : 'bg-surface-page',
+                      'text-caption',
                     ]"
                   >
                     <td
-                      class="leading-[normal] border-0 py-[0.375rem] px-2 align-middle"
+                      class="border-0 py-1.25 px-2 align-middle"
                       :style="{ width: columnWidths.expander }"
                     >
                       <Button
                         text
                         rounded
-                        severity="secondary"
+                        severity="contrast"
                         :icon="
                           isExpandedCheck(item.id)
                             ? 'fas fa-chevron-down'
@@ -177,37 +179,39 @@ const columnWidths = {
                       />
                     </td>
                     <td
-                      class="leading-[normal] text-left border-0 py-[0.375rem] px-2 align-top"
+                      class="text-left border-0 py-1.25 px-2 align-top"
                       :style="{ width: columnWidths.name }"
                     >
                       <div>
-                        <div class="font-medium truncate text-[0.9rem]">
+                        <div class="font-medium truncate text-caption">
                           {{ item.name }}
                         </div>
-                        <div class="text-xs text-surface-400 truncate">
+                        <div class="text-caption text-fg-muted truncate">
                           {{ item.id }}
                         </div>
                       </div>
                     </td>
                     <td
-                      class="leading-[normal] text-left border-0 py-[0.375rem] px-2 align-middle"
+                      class="text-left border-0 py-1.25 px-2 align-middle"
                       :style="{ width: columnWidths.description }"
                     >
-                      <div class="text-sm truncate">{{ item.description }}</div>
+                      <div class="text-caption truncate">
+                        {{ item.description }}
+                      </div>
                     </td>
                     <td
-                      class="leading-[normal] text-left border-0 py-[0.375rem] px-2 align-middle"
+                      class="text-left border-0 py-1.25 px-2 align-middle"
                       :style="{ width: columnWidths.aggressivity }"
                     >
                       <div
-                        class="inline-flex rounded-md text-sm font-mono"
+                        class="inline-flex rounded text-caption font-mono"
                         :class="getAggressivityBadgeClass(item.aggressivity)"
                       >
                         {{ getAggressivityText(item) }}
                       </div>
                     </td>
                     <td
-                      class="leading-[normal] text-center border-0 py-[0.375rem] px-2 align-middle"
+                      class="text-center border-0 py-1.25 px-2 align-middle"
                       :style="{ width: columnWidths.passive }"
                     >
                       <Checkbox
@@ -217,7 +221,7 @@ const columnWidths = {
                       />
                     </td>
                     <td
-                      class="leading-[normal] text-center border-0 py-[0.375rem] px-2 align-middle"
+                      class="text-center border-0 py-1.25 px-2 align-middle"
                       :style="{ width: columnWidths.active }"
                     >
                       <Checkbox
@@ -230,10 +234,10 @@ const columnWidths = {
                   <tr
                     v-if="isExpandedCheck(item.id)"
                     :class="
-                      index % 2 === 0 ? 'bg-surface-800' : 'bg-surface-900'
+                      index % 2 === 0 ? 'bg-surface-raised' : 'bg-surface-page'
                     "
                   >
-                    <td :colspan="6" class="border-t border-surface-700">
+                    <td :colspan="6" class="border-t border-line-subtle">
                       <CheckExpansion :check="item" />
                     </td>
                   </tr>
@@ -243,10 +247,10 @@ const columnWidths = {
           </template>
         </DynamicScroller>
 
-        <div class="border-t border-surface-700 p-3">
+        <div class="border-t border-line-subtle p-3">
           <div class="flex justify-between items-center">
             <div class="flex items-center gap-4">
-              <div class="text-sm text-surface-300">Presets</div>
+              <div class="text-caption text-fg-subtle">Presets</div>
               <div class="flex flex-wrap gap-2">
                 <Button
                   v-for="preset in presets"
@@ -261,10 +265,10 @@ const columnWidths = {
                 <Button
                   label="New Preset"
                   size="small"
-                  severity="secondary"
+                  severity="contrast"
                   outlined
                   icon="fas fa-plus"
-                  class="text-xs"
+                  class="text-caption"
                   @click="handleNewPreset"
                 />
               </div>
@@ -279,11 +283,11 @@ const columnWidths = {
     v-model:visible="showNewPresetDialog"
     modal
     header="Create New Preset"
-    :style="{ width: '25rem' }"
+    class="w-dialog-sm"
   >
     <div class="flex flex-col gap-4">
       <div>
-        <label for="presetName" class="block text-sm font-medium mb-2">
+        <label for="presetName" class="block text-caption font-medium mb-2">
           Preset Name
         </label>
         <InputText
@@ -294,7 +298,7 @@ const columnWidths = {
           @keyup.enter="handleSaveNewPreset"
         />
       </div>
-      <div class="text-sm text-surface-400">
+      <div class="text-caption text-fg-muted">
         This will save the current configuration of enabled/disabled checks as a
         new preset.
       </div>
@@ -303,7 +307,7 @@ const columnWidths = {
       <div class="flex justify-end gap-2">
         <Button
           label="Cancel"
-          severity="secondary"
+          severity="contrast"
           outlined
           @click="handleCancelNewPreset"
         />

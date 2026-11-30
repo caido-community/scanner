@@ -9,7 +9,7 @@ import Card from "primevue/card";
   >
     <template #content>
       <div class="flex justify-center items-center h-full">
-        <span class="text-gray-400">Loading...</span>
+        <span class="text-fg-muted">Loading...</span>
       </div>
     </template>
   </Card>

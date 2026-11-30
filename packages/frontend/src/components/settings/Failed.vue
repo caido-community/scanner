@@ -9,7 +9,7 @@ import Card from "primevue/card";
   >
     <template #content>
       <div class="flex justify-center items-center h-full">
-        <span class="text-red-400"
+        <span class="text-fg-danger"
           >An error occured while fetching settings</span
         >
       </div>

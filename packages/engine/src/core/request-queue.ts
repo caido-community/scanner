@@ -104,7 +104,7 @@ export const createRequestQueue = ({
       const requestTimeoutSeconds =
         config.requestTimeout ?? config.checkTimeout;
       const requestTimeoutMs = requestTimeoutSeconds * 1000;
-      let timeoutId: ReturnType<typeof setTimeout> | undefined;
+      let timeoutId: Timeout | undefined;
       const timeoutPromise = new Promise<never>((_, reject) => {
         timeoutId = setTimeout(() => {
           reject(
