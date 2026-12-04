@@ -123,7 +123,9 @@ const columnWidths = {
                   :style="{ width: columnWidths.status }"
                 >
                   <div class="text-caption">
-                    <span :class="{ shimmer: item.status === 'Running' }">
+                    <span
+                      :class="{ 'scanner-shimmer': item.status === 'Running' }"
+                    >
                       {{ item.status }}
                     </span>
                   </div>

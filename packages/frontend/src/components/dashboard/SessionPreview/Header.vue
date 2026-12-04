@@ -79,7 +79,7 @@ const onDownloadTrace = () => {
             'text-caption rounded text-fg-strong uppercase tracking-wide',
           ]"
         >
-          <span :class="{ shimmer: session.kind === 'Running' }">{{
+          <span :class="{ 'scanner-shimmer': session.kind === 'Running' }">{{
             session.kind
           }}</span>
           <span

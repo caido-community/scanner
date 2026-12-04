@@ -1,4 +1,4 @@
-.shimmer {
+.scanner-shimmer {
   display: inline-block;
   color: var(--color-fg-strong);
   background: var(--color-fg-muted)
@@ -13,12 +13,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  -webkit-animation: shimmer 2.2s infinite;
-  animation: shimmer 2.2s infinite;
+  -webkit-animation: scanner-shimmer 2.2s infinite;
+  animation: scanner-shimmer 2.2s infinite;
   background-size: 4rem 100%;
 }
 
-@-webkit-keyframes shimmer {
+@-webkit-keyframes scanner-shimmer {
   0% {
     background-position: -4rem top;
   }
@@ -30,7 +30,7 @@
   }
 }
 
-@keyframes shimmer {
+@keyframes scanner-shimmer {
   0% {
     background-position: -4rem top;
   }
