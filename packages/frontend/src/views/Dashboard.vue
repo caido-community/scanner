@@ -21,8 +21,8 @@ const scannerState = computed(() => scannerService.getState());
       <template #content>
         <div class="flex justify-between items-center p-4">
           <div>
-            <h3 class="text-lg font-semibold">Sessions</h3>
-            <p class="text-sm text-surface-300">
+            <h3 class="text-heading font-bold">Sessions</h3>
+            <p class="text-caption text-fg-subtle">
               Active and completed vulnerability scanning sessions.
             </p>
           </div>

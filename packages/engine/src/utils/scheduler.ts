@@ -18,7 +18,7 @@ type PendingJob<T> = {
   state: "pending" | "running";
 };
 
-type Scheduler = {
+export type Scheduler = {
   schedule: <T>(run: () => Promise<T>) => SchedulerJobHandle<T>;
   setConcurrency: (concurrency: number) => void;
   clearPending: (reason: string) => void;

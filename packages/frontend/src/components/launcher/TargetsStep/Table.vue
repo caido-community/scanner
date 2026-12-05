@@ -67,7 +67,7 @@ const handleDeleteSelected = () => {
 <template>
   <div class="flex flex-col h-full py-1">
     <div class="py-2 flex justify-between items-center h-8 flex-shrink-0">
-      <div class="text-sm text-surface-400">
+      <div class="text-caption text-fg-muted">
         {{ form.targets.length }} unique requests
       </div>
       <div class="h-8 flex items-center">
@@ -84,27 +84,25 @@ const handleDeleteSelected = () => {
 
     <div class="flex-1 min-h-0 flex flex-col">
       <div
-        class="flex items-center text-surface-0/70 bg-surface-800 text-sm flex-shrink-0"
-        style="scrollbar-gutter: stable"
+        class="flex items-center text-fg-default bg-surface-raised text-caption flex-shrink-0 [scrollbar-gutter:stable]"
       >
         <div class="w-12 flex-shrink-0 px-2" />
-        <div class="flex-[10] px-2 py-[0.375rem] min-w-0">Method</div>
-        <div class="flex-[28] px-2 py-[0.375rem] min-w-0">Host</div>
-        <div class="flex-[28] px-2 py-[0.375rem] min-w-0">Path</div>
-        <div class="flex-[34] px-2 py-[0.375rem] min-w-0">Query</div>
+        <div class="flex-10 px-2 py-1.25 min-w-0">Method</div>
+        <div class="flex-28 px-2 py-1.25 min-w-0">Host</div>
+        <div class="flex-28 px-2 py-1.25 min-w-0">Path</div>
+        <div class="flex-34 px-2 py-1.25 min-w-0">Query</div>
       </div>
 
       <RecycleScroller
-        class="flex-1 overflow-auto"
-        style="scrollbar-gutter: stable"
+        class="flex-1 overflow-auto [scrollbar-gutter:stable]"
         :items="form.targets"
         :item-size="34"
         key-field="id"
       >
         <template #default="{ item, index }">
           <div
-            class="flex items-center h-[34px] text-sm"
-            :class="index % 2 === 0 ? 'bg-surface-900' : 'bg-surface-800'"
+            class="flex items-center h-8.5 text-caption"
+            :class="index % 2 === 0 ? 'bg-surface-page' : 'bg-surface-raised'"
           >
             <div class="w-12 flex-shrink-0 px-2">
               <Checkbox
@@ -113,18 +111,18 @@ const handleDeleteSelected = () => {
                 @update:model-value="toggleTargetSelection(item.id)"
               />
             </div>
-            <div class="flex-[10] px-2 min-w-0">
+            <div class="flex-10 px-2 min-w-0">
               <div class="truncate">{{ item.method }}</div>
             </div>
-            <div class="flex-[28] px-2 min-w-0">
+            <div class="flex-28 px-2 min-w-0">
               <div class="font-medium truncate">
                 {{ item.host }}:{{ item.port }}
               </div>
             </div>
-            <div class="flex-[28] px-2 min-w-0">
+            <div class="flex-28 px-2 min-w-0">
               <div class="truncate">{{ item.path }}</div>
             </div>
-            <div class="flex-[34] px-2 min-w-0">
+            <div class="flex-34 px-2 min-w-0">
               <div class="truncate">{{ item.query }}</div>
             </div>
           </div>

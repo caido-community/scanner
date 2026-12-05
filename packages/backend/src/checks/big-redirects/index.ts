@@ -4,7 +4,6 @@ import {
   type RuntimeContext,
   type ScanTarget,
   Severity,
-  type StepAction,
 } from "engine";
 
 import { keyStrategy } from "../../utils/key";
@@ -25,7 +24,7 @@ const countHrefOccurrences = (body: string): number => {
 };
 
 export default defineCheck<Record<never, never>>(({ step }) => {
-  step("analyzeRedirect", ((state, context: RuntimeContext) => {
+  step("analyzeRedirect", (state, context: RuntimeContext) => {
     const response = context.target.response;
     if (!response) {
       return done({ state });
@@ -83,7 +82,7 @@ export default defineCheck<Record<never, never>>(({ step }) => {
       state,
       findings,
     });
-  }) as StepAction<Record<never, never>>);
+  });
 
   return {
     metadata: {

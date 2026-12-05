@@ -191,7 +191,7 @@ export const withTimeout = async <T>({
   onTimeout: () => void;
   run: () => Promise<T>;
 }): Promise<T> => {
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  let timeoutId: Timeout | undefined;
   const timeoutPromise = new Promise<never>((_, reject) => {
     timeoutId = setTimeout(() => {
       onTimeout();

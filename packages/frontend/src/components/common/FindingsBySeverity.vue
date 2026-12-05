@@ -33,17 +33,17 @@ const severityOrder = [
 const getSeverityBadgeColor = (severity: string) => {
   switch (severity) {
     case Severity.CRITICAL:
-      return "bg-red-500/20 text-red-400 border-red-500/30";
+      return "bg-surface-danger text-fg-danger border-line-danger";
     case Severity.HIGH:
-      return "bg-orange-500/20 text-orange-400 border-orange-500/30";
+      return "bg-surface-warn text-fg-warn border-line-warn";
     case Severity.MEDIUM:
-      return "bg-yellow-500/20 text-yellow-400 border-yellow-500/30";
+      return "bg-surface-secondary text-fg-secondary border-line-secondary";
     case Severity.LOW:
-      return "bg-blue-500/20 text-blue-400 border-blue-500/30";
+      return "bg-surface-info text-fg-info border-line-info";
     case Severity.INFO:
-      return "bg-surface-500/20 text-surface-400 border-surface-500/30";
+      return "bg-surface-raised text-fg-muted border-line-default";
     default:
-      return "bg-surface-500/20 text-surface-400 border-surface-500/30";
+      return "bg-surface-raised text-fg-muted border-line-default";
   }
 };
 </script>
@@ -55,7 +55,7 @@ const getSeverityBadgeColor = (severity: string) => {
       v-show="findingsBySeverity[severity] > 0"
       :key="severity"
       :class="[
-        'px-2 py-1 rounded-md border text-xs font-medium',
+        'px-2 py-1 rounded border text-caption font-medium',
         getSeverityBadgeColor(severity),
       ]"
     >
@@ -64,7 +64,7 @@ const getSeverityBadgeColor = (severity: string) => {
     </div>
     <div
       v-if="Object.values(findingsBySeverity).every((count) => count === 0)"
-      class="py-1 rounded-md text-xs text-surface-500 italic h-[23px] flex items-center"
+      class="py-1 rounded text-caption text-fg-muted italic h-5.75 flex items-center"
     >
       No findings found
     </div>

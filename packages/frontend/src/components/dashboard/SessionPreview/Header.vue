@@ -65,22 +65,26 @@ const onDownloadTrace = () => {
   <div class="flex items-center justify-between gap-4 p-4">
     <div class="flex items-center gap-3">
       <div class="flex items-center gap-2">
-        <span class="text-base font-medium">{{ session.title }}</span>
-        <span class="text-xs text-surface-400 font-mono">{{ session.id }}</span>
+        <span class="text-body font-medium">{{ session.title }}</span>
+        <span class="text-caption text-fg-muted font-mono">{{
+          session.id
+        }}</span>
       </div>
       <div class="flex items-center gap-2">
         <div
           :class="['w-2 h-2 rounded-full', getStatusColor(session.kind)]"
         ></div>
         <span
-          :class="['text-xs rounded text-surface-100 uppercase tracking-wide']"
+          :class="[
+            'text-caption rounded text-fg-strong uppercase tracking-wide',
+          ]"
         >
-          <span :class="{ shimmer: session.kind === 'Running' }">{{
+          <span :class="{ 'scanner-shimmer': session.kind === 'Running' }">{{
             session.kind
           }}</span>
           <span
             v-if="session.kind === 'Interrupted' && session.reason"
-            class="text-xs text-surface-400 normal-case ml-1"
+            class="text-caption text-fg-muted normal-case ml-1"
           >
             ({{ session.reason }})
           </span>
@@ -102,7 +106,7 @@ const onDownloadTrace = () => {
       <Button
         v-if="canShowFindings"
         :label="activeView === 'findings' ? 'Back' : 'Findings'"
-        severity="secondary"
+        severity="contrast"
         outlined
         size="small"
         @click="activeView === 'findings' ? onBack() : onOpenFindings()"
@@ -147,17 +151,17 @@ const onDownloadTrace = () => {
     :visible="showDeleteDialog"
     modal
     header="Delete Session"
-    :style="{ width: '25rem' }"
+    class="w-dialog-sm"
     @hide="onCancelDelete"
   >
     <div class="flex flex-col gap-4">
-      <p class="text-surface-300">Do you want to delete this session?</p>
+      <p class="text-fg-subtle">Do you want to delete this session?</p>
     </div>
     <template #footer>
       <div class="flex justify-end gap-2">
         <Button
           label="Cancel"
-          severity="secondary"
+          severity="contrast"
           outlined
           @click="onCancelDelete"
         />
@@ -170,11 +174,11 @@ const onDownloadTrace = () => {
     :visible="showRerunDialog"
     modal
     header="Rerun Session"
-    :style="{ width: '25rem' }"
+    class="w-dialog-sm"
     @hide="onCancelRerun"
   >
     <div class="flex flex-col gap-4">
-      <p class="text-surface-300">
+      <p class="text-fg-subtle">
         This will rerun the session with the same settings as it was originally
         run with.
       </p>
@@ -183,7 +187,7 @@ const onDownloadTrace = () => {
       <div class="flex justify-end gap-2">
         <Button
           label="Cancel"
-          severity="secondary"
+          severity="contrast"
           outlined
           @click="onCancelRerun"
         />

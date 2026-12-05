@@ -26,15 +26,15 @@ export const useForm = (session: Ref<Session>) => {
   const getStatusColor = (kind: string) => {
     switch (kind) {
       case "Running":
-        return "bg-yellow-500";
+        return "bg-fill-secondary";
       case "Done":
-        return "bg-success-500";
+        return "bg-fill-success";
       case "Error":
-        return "bg-red-500";
+        return "bg-fill-danger";
       case "Interrupted":
-        return "bg-orange-500";
+        return "bg-fill-warn";
       default:
-        return "bg-surface-400";
+        return "bg-fill-neutral";
     }
   };
 

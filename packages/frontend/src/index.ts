@@ -1,4 +1,5 @@
 import { Classic } from "@caido/primevue";
+import { layers } from "@caido/tokens";
 import { createPinia } from "pinia";
 import PrimeVue from "primevue/config";
 import { createApp, h } from "vue";
@@ -22,6 +23,12 @@ export const init = (sdk: FrontendSDK) => {
   app.use(PrimeVue, {
     unstyled: true,
     pt: Classic,
+    zIndex: {
+      menu: layers.floating,
+      overlay: layers.floating,
+      modal: layers.floating,
+      tooltip: layers.floating,
+    },
   });
 
   app.use(SDKPlugin, sdk);

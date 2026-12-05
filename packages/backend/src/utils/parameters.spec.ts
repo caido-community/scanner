@@ -1,3 +1,4 @@
+import type { Request, Response } from "caido:utils";
 import { createMockRequest, createMockResponse } from "engine";
 import { describe, expect, it } from "vitest";
 
@@ -7,10 +8,7 @@ import {
   hasParameters,
 } from "./parameters";
 
-const createContext = (
-  request: ReturnType<typeof createMockRequest>,
-  response?: ReturnType<typeof createMockResponse>,
-) => ({
+const createContext = (request: Request, response?: Response) => ({
   target: { request, response },
   sdk: {} as never,
   runtime: {} as never,

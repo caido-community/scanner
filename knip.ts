@@ -4,7 +4,11 @@ const config: RawConfigurationOrFn = {
   workspaces: {
     ".": {
       entry: ["caido.config.ts"],
-      ignoreDependencies: ["@vitest/coverage-v8", "rollup-plugin-dts"],
+      ignoreDependencies: [
+        "@vitest/coverage-v8",
+        "rollup-plugin-dts",
+        "tailwindcss",
+      ],
     },
     "packages/backend": {
       project: ["src/**/*.ts"],

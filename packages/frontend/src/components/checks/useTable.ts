@@ -126,18 +126,18 @@ export const useTable = () => {
     const { minRequests, maxRequests } = aggressivity;
 
     if (minRequests === 0 && maxRequests === 0) {
-      return "text-surface-300";
+      return "text-fg-subtle";
     }
 
     if (maxRequests === "Infinity") {
-      return "text-red-400";
+      return "text-fg-danger";
     }
 
     if (maxRequests >= 10) {
-      return "text-amber-300";
+      return "text-fg-secondary";
     }
 
-    return "text-red-300";
+    return "text-fg-danger";
   };
 
   const getPassiveEnabled = (check: CheckMetadata) => {

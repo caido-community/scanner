@@ -1,18 +1,24 @@
-.shimmer {
+.scanner-shimmer {
   display: inline-block;
-  color: white;
-  background: #acacac linear-gradient(to left, #acacac, #ffffff 50%, #acacac);
+  color: var(--color-fg-strong);
+  background: var(--color-fg-muted)
+    linear-gradient(
+      to left,
+      var(--color-fg-muted),
+      var(--color-fg-strong) 50%,
+      var(--color-fg-muted)
+    );
   background-position: -4rem top;
   background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  -webkit-animation: shimmer 2.2s infinite;
-  animation: shimmer 2.2s infinite;
+  -webkit-animation: scanner-shimmer 2.2s infinite;
+  animation: scanner-shimmer 2.2s infinite;
   background-size: 4rem 100%;
 }
 
-@-webkit-keyframes shimmer {
+@-webkit-keyframes scanner-shimmer {
   0% {
     background-position: -4rem top;
   }
@@ -24,7 +30,7 @@
   }
 }
 
-@keyframes shimmer {
+@keyframes scanner-shimmer {
   0% {
     background-position: -4rem top;
   }

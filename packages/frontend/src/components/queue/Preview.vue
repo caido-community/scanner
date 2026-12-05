@@ -52,7 +52,7 @@ const finishedAt = computed(() => {
 
 <template>
   <Card
-    class="h-[52rem] flex-shrink-0"
+    class="h-182 flex-shrink-0"
     :pt="{
       body: { class: 'h-full p-0 min-h-0' },
       content: { class: 'h-full flex flex-col min-h-0' },
@@ -63,26 +63,26 @@ const finishedAt = computed(() => {
       <div class="h-full flex flex-col min-h-0 p-4 gap-4">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h3 class="text-lg font-semibold">Preview</h3>
-            <p class="text-sm text-surface-300">
+            <h3 class="text-heading font-bold">Preview</h3>
+            <p class="text-caption text-fg-subtle">
               Request details for the selected passive scan task.
             </p>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 text-sm">
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 text-caption">
           <div class="flex flex-col gap-1 min-w-0">
-            <span class="text-surface-400">Host</span>
+            <span class="text-fg-muted">Host</span>
             <span class="font-medium truncate" :title="formatHost(task)">
               {{ formatHost(task) }}
             </span>
           </div>
           <div class="flex flex-col gap-1 min-w-0">
-            <span class="text-surface-400">Method</span>
+            <span class="text-fg-muted">Method</span>
             <span class="font-medium">{{ task.request.method }}</span>
           </div>
           <div class="flex flex-col gap-1 min-w-0">
-            <span class="text-surface-400">Path + Query</span>
+            <span class="text-fg-muted">Path + Query</span>
             <span
               class="font-medium truncate"
               :title="formatPathWithQuery(task)"
@@ -91,25 +91,25 @@ const finishedAt = computed(() => {
             </span>
           </div>
           <div class="flex flex-col gap-1 min-w-0">
-            <span class="text-surface-400">Status</span>
+            <span class="text-fg-muted">Status</span>
             <span class="font-medium">
               {{ getStatusLabel(task.status) }}
             </span>
           </div>
           <div class="flex flex-col gap-1 min-w-0">
-            <span class="text-surface-400">Created</span>
+            <span class="text-fg-muted">Created</span>
             <span class="font-medium">
               {{ formatTimestamp(task.createdAt) }}
             </span>
           </div>
           <div class="flex flex-col gap-1 min-w-0">
-            <span class="text-surface-400">Finished</span>
+            <span class="text-fg-muted">Finished</span>
             <span class="font-medium">
               {{ formatTimestamp(finishedAt) }}
             </span>
           </div>
           <div class="flex flex-col gap-1 min-w-0">
-            <span class="text-surface-400">Task</span>
+            <span class="text-fg-muted">Task</span>
             <span class="font-mono font-medium">
               {{ formatTaskId(task.id) }}
             </span>
@@ -118,16 +118,16 @@ const finishedAt = computed(() => {
 
         <Splitter layout="vertical" class="flex-1 min-h-0">
           <SplitterPanel :size="100" :min-size="25" class="h-full min-h-0">
-            <div class="h-full min-h-0 border border-surface-700 rounded">
+            <div class="h-full min-h-0 border border-line-subtle rounded">
               <div
                 v-if="selectionState.type === 'Loading'"
-                class="h-full min-h-0 p-3 text-sm text-surface-400"
+                class="h-full min-h-0 p-3 text-caption text-fg-muted"
               >
                 Loading request...
               </div>
               <div
                 v-else-if="selectionState.type === 'Error'"
-                class="h-full min-h-0 p-3 text-sm text-red-300"
+                class="h-full min-h-0 p-3 text-caption text-fg-danger"
               >
                 {{ selectionState.error }}
               </div>
